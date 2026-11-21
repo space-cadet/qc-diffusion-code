@@ -1,11 +1,11 @@
 # T2b: PDE UI Implementation
 *Created: 2025-08-25 12:49:41 IST*
-*Last Updated: 2025-08-27 11:46:00 IST*
+*Last Updated: 2026-11-21 15:57:18 IST*
 
 **Description**: Enhance PDE parameter panel with advanced solver controls, boundary condition selection, and per-equation solver UI for comprehensive PDE simulation interface
 **Status**: 🔄 IN PROGRESS **Priority**: MEDIUM
 **Started**: 2025-08-25
-**Last Active**: 2025-08-27 11:46:00 IST
+**Last Active**: 2026-09-30 18:23:53 IST
 **Dependencies**: T2, T2a
 
 ## Completion Criteria
@@ -21,6 +21,8 @@
 - ⬜ Solver parameter validation and feedback
 - ⬜ Advanced solver-specific controls
 - ⬜ Integration with T2a solver strategy selection
+- ✅ Add a separate General 2D solver mode with expression, grid, boundary, time, and heatmap controls
+- ✅ Make built-in PDE controls and plots responsive on small screens
 
 ## Related Files
 - `frontend/src/PdeParameterPanel.tsx`
@@ -28,6 +30,10 @@
 - `frontend/src/ConservationDisplay.tsx`
 - `frontend/src/types.ts`
 - `frontend/src/stores/appStore.ts`
+- `frontend/src/App.tsx` - Built-in/general mode selection and responsive PDE layout
+- `frontend/src/components/GeneralPDE2D.tsx` - General solver controls and result view
+- `frontend/src/webgl/GeneralPDE2DSolver.ts` - General 2D solver backend
+- `memory-bank/implementation-details/general-pde-2d-solver.md` - Detailed solver behavior and limitations
 
 ## Progress
 1. ✅ Animation speed slider implementation completed
@@ -40,6 +46,8 @@
 8. 🔄 Boundary condition UI design
 9. ⬜ BC selection dropdown implementation
 10. ⬜ Solver parameter validation UI
+11. ✅ Added the General 2D mode; details are in memory-bank/implementation-details/general-pde-2d-solver.md.
+12. ✅ Made the PDE page responsive; details are in the implementation document.
 
 ## Context
 **Session Updates (2025-08-25 14:41:42 IST):**
@@ -53,3 +61,5 @@
 
 **Previous Context:**
 Animation speed control successfully implemented with frame rate scaling. Need to add boundary condition selection UI and improve solver parameter controls for better user experience.
+
+**Session update (2026-09-30):** The General 2D solver mode and responsive PDE layout are complete. Architecture, scope, limitations, and verification status are recorded in memory-bank/implementation-details/general-pde-2d-solver.md.

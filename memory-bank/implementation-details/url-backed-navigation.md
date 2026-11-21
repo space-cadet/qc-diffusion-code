@@ -1,6 +1,7 @@
 # URL-Backed Navigation and Shareable Views
+
 *Created: 2026-09-29 19:47:01 IST*
-*Last Updated: 2026-09-29 20:40:54 IST*
+*Last Updated: 2026-11-21 15:57:18 IST*
 
 **Task:** T35a, under T35
 
@@ -10,10 +11,10 @@ Make pages and meaningful sections within the app addressable by URL. A shared l
 
 ## URL Plan
 
-- Use stable path segments for top-level pages, such as `/random-walk`, `/simplicial-growth`, and `/spheroid-walk`.
+- Use stable path segments for top-level pages, such as '/random-walk', '/simplicial-growth', and '/geometric-walks'. The old '/spheroid-walk' path remains a compatibility alias.
 - Use a nested path when a page has a durable view or subsection, such as `/simplicial-growth/boundary`.
 - Use query parameters for selections and settings within an existing page. For example, `/random-walk?strategy=kac-goldstein` selects the Kac–Goldstein strategy in the existing Random Walk parameter panel.
-- Use a fragment for a meaningful in-page destination, such as `/random-walk?strategy=kac-goldstein#diagnostics` or `/spheroid-walk#curvature`.
+- Use a fragment for a meaningful in-page destination, such as a Random Walk diagnostics anchor or a Geometric Walks section.
 - Omit default or transient UI state unless the user can reasonably expect it to be restored from a shared link.
 
 These examples describe the addressable views, not separate pages or simulation implementations. Random Walk strategies remain composed through the existing strategy selector, unified parameter panel, physics engine, and renderer.
@@ -48,7 +49,7 @@ The application currently exposes these navigable pages and in-page destinations
 | Analysis | /analysis |
 | Lab Demo | /lab-demo |
 | Simplicial Growth | /simplicial-growth for Boundary Growth; /simplicial-growth/interior for Interior Moves |
-| Spheroid Walk | /spheroid-walk#spheroid-geometry or #spheroid-live-controls |
+| Geometric Walks | /geometric-walks?walk=spheroid or /geometric-walks?walk=lqc; legacy /spheroid-walk alias |
 | Memory Bank | /memory-bank?folder=&lt;path&gt; or /memory-bank?doc=&lt;category/file&gt; |
 
 Analysis and Lab Demo have no selected in-page navigation tabs. Random Walk's strategy parameter is query state inside the same page and shared parameter panel. PDE collapsible sections are addressed by fragments; Memory Bank folder and document selections are query state.
@@ -60,7 +61,7 @@ Analysis and Lab Demo have no selected in-page navigation tabs. Random Walk's st
 - Quantum Walk view tabs, Simplicial Growth tabs, PDE disclosures, Random Walk panel anchors, and Memory Bank folder/document selections read and update the URL.
 - vercel.json already rewrites nested paths to the SPA entry point; no configuration change was needed.
 - Existing Random Walk share links at /?data=... still resolve to Random Walk.
-- TypeScript, the production build, and local browser checks pass. The local checks covered direct Random Walk strategy/subsection links, refresh, Back/Forward restoration, PDE disclosure restoration, the Simplicial Growth interior path, and opening a Memory Bank document from its URL. The deployed URL has not been checked.
+- TypeScript and the production build pass. Local browser checks covered direct view loading and navigation. The production Geometric Walks LQC URL loaded and passed browser verification on 2026-11-21; the legacy spheroid alias and deployed '?data=' sharing remain unverified.
 
 ## Acceptance Checks
 
@@ -69,7 +70,9 @@ Analysis and Lab Demo have no selected in-page navigation tabs. Random Walk's st
 - [x] Navigate between views and confirm Back and Forward restore the prior selections.
 - Open `/random-walk?strategy=kac-goldstein` and confirm the unified Random Walk UI selects the strategy without a separate page, panel, or engine.
 - [x] Confirm local Vite serves the nested Simplicial Growth route on direct load and refresh.
-- [ ] Verify existing deployed `?data=` links and a direct Vercel nested-path request.
+- [ ] Verify existing deployed '?data=' links.
+- [x] Load '/geometric-walks?walk=lqc' directly in production.
+- [ ] Verify the deployed legacy '/spheroid-walk' alias.
 
 ## Scope
 

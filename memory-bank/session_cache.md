@@ -1,40 +1,50 @@
 # Session Cache
 
 *Created: 2025-08-20 08:31:32 IST*
-*Last Updated: 2026-09-30 12:11:00 IST*
+*Last Updated: 2026-11-21 15:57:18 IST*
 
 ## Current Session
 
-**2026-09-30 T38/T40/T41/T42 Random Walk implementation**: Added the seeded headless runner; expanded persistent-walk absolute-density and continuum diagnostics; added comparison plots and continuum mockups; implemented persisted panel workspace, zoom/boundaries, unified transport, and per-panel collapse update gates. Latest T41 follow-up adds selectable diagnostics, 1D time-position trajectories, and opt-in bounded space-time density. Frontend TypeScript and root production builds pass; browser review remains open.
+**2026-11-21 T43 and META-1 closeout**: Complete. Implementation details are in the indexed implementation documents; browser acceptance and numerical study evidence are in their verification and research records. Production release is ready; source changes remain uncommitted.
+
+**Branch**: main at ef8cae7609b8b948626904fb9e1344ac80b1d9de.
+
+## Previous Session (2026-09-30)
+
+**2026-09-30 T2/T2b/T38/T40/T41/T42 implementation**: Work and verification status are recorded in the corresponding implementation documents; Random Walk browser review remains open.
 
 **Session**: T42 Random Walk UI implementation, 2026-09-30
 **Started**: 2026-09-30 02:48:52 IST
 **Focus**: Random Walk diagnostics readability, plot selection, and panel controls
 **Status**: 🔄 IMPLEMENTATION IN PROGRESS — TypeScript and root production build pass; browser interaction review remains
-**Branch**: `main` at `d4ddd90` (current changes uncommitted)
+**Branch at that closeout**: main at ef8cae7.
 
-**2026-09-30 T38 continuation**: Added seeded engine RNG wiring and a direct JSON/CSV runner. Local TypeScript check passed; repeated 2D output matched all 11 samples, and 1D Kac–Goldstein JSON/CSV output completed. Vitest was not run; native Firefox inspection is unavailable while the Mac is locked.
+**2026-09-30 T38 continuation**: The runner implementation is documented in implementation-details/headless-random-walk-runner.md; Vitest was not run.
 
-**2026-09-30 T41 continuation (12:11 IST)**: Added a plot checklist with spread and representative trajectories enabled by default; selected plots render under the shared Strategy Diagnostics Auto switch. 1D trajectories use time-position axes, while 2D remains x–y. Added a 96-position-bin, 240-row maximum 1D heatmap, captured only while selected. TypeScript and root production builds pass; browser interaction remains.
+**2026-09-30 T41 continuation (12:11 IST)**: The diagnostic behavior is documented in implementation-details/random-walk-strategy-diagnostics.md; browser interaction remains open.
+
+**2026-09-30 T2/T2b PDE continuation (18:23 IST)**: General 2D solver status and remaining verification are recorded in implementation-details/general-pde-2d-solver.md.
+
+**Closeout**: The seeded-runner cleanup callback fix is committed as `d4ddd90`. The General 2D solver is committed as `ccb898f` and tracked under T2/T2b; Random Walk diagnostic/distribution changes are committed as `ef8cae7`. `main` matches `origin/main`.
 
 ## Overview
 
-- Active: 19 | Paused: 0 | Completed: 24
-- Last Session: 2026-09-29 T40/T41 main closeout and local validation work
-- Current Period: early morning
+- Active: 19 | Paused: 0 | Completed: 25
+- Last Session: 2026-11-21 Geometric Walks LQC and MathJax closeout
+- Current Period: afternoon
 
 ## Session History (Last 5)
 
-1. `sessions/2026-09-30-early.md` - T42 Random Walk UI plan and T35a Memory Bank closeout
-2. `sessions/2026-09-29-early.md` - T40/T41 main closeout, T35a URL implementation, and local validation
-3. `sessions/2026-09-27-afternoon.md` - T40 plan and implementation verification continuation
-4. `sessions/2026-09-26-afternoon.md` - T39 spheroid model, numerics, and 3D page planning
-5. `sessions/2026-07-21-afternoon.md` - T1 calibration, Bianchi IX potential, T27 composition fix, and T38 planning
-6. `sessions/2026-05-09-morning.md` - T26 WebGL + tsParticles Visualization Rewrite planning
-7. `sessions/2026-05-09-early.md` - T25 Screenshot Verification and Critical Bug Fixes
-8. `sessions/2026-02-09-evening.md` - Python Backend Environment Setup and Documentation
-9. `sessions/2026-01-30-evening.md` - T30b UI Controls Implementation
-
+1. sessions/2026-11-21-afternoon.md - Geometric Walks LQC and MathJax documentation closeout
+2. `sessions/2026-09-30-early.md` - T42 Random Walk UI plan and T35a Memory Bank closeout
+3. `sessions/2026-09-29-early.md` - T40/T41 main closeout, T35a URL implementation, and local validation
+4. `sessions/2026-09-27-afternoon.md` - T40 plan and implementation verification continuation
+5. `sessions/2026-09-26-afternoon.md` - T39 spheroid model, numerics, and 3D page planning
+6. `sessions/2026-07-21-afternoon.md` - T1 calibration, Bianchi IX potential, T27 composition fix, and T38 planning
+7. `sessions/2026-05-09-morning.md` - T26 WebGL + tsParticles Visualization Rewrite planning
+8. `sessions/2026-05-09-early.md` - T25 Screenshot Verification and Critical Bug Fixes
+9. `sessions/2026-02-09-evening.md` - Python Backend Environment Setup and Documentation
+10. `sessions/2026-01-30-evening.md` - T30b UI Controls Implementation
 ## Task Registry
 
 - T39: Spheroid geometry-space walk experiment - 🔄 IN PROGRESS
@@ -44,6 +54,7 @@
 - T40: T15 modes owned by `qc-diffusion-T15a` and `qc-diffusion-T15b` - 🔄 IN PROGRESS
 - T41: Random Walk Strategy Diagnostics and Plots - 🔄 IN PROGRESS
 - T42: Random Walk Panel Workspace and Viewport Controls - 🔄 IN PROGRESS
+- T43: Isotropic LQC Geometric Walk - ✅ COMPLETE
 - T35a: URL-Backed Navigation and Shareable Views - 🔄 IN PROGRESS
 - T38: Headless Random Walk Statistics Runner - 🔄 IN PROGRESS
 - T27: Clean Rewrite — Pure WebGL + Original Physics Engine - ✅ COMPLETED
@@ -254,12 +265,12 @@
    - ⬜ Memory leak investigation - browser tab consuming several GB during simulation
    - ⬜ Parameter validation and error handling improvements
 
-### T2: VisualPDE GPU Solver Integration
+### T2: PDE Simulation (Parent Task)
 
 **Status:** **Priority:** HIGH
 **Started:** 2025-08-19 **Last**: 2025-08-20 08:42:01 IST
-**Context**: Initial WebGL solver implementation completed
-**Files**: `frontend/src/webgl/webgl-solver.js`, `frontend/src/webgl/simulation_shaders.js`
+**Context**: The original built-in WebGL solver remains; the PDE page now also includes the separate General 2D solver under T2/T2b.
+**Files**: `frontend/src/webgl/webgl-solver.js`, `frontend/src/webgl/GeneralPDE2DSolver.ts`, `frontend/src/components/GeneralPDE2D.tsx`, `memory-bank/implementation-details/general-pde-2d-solver.md`
 
 ### T16: GPU.IO Framework Implementation with Rendering Engine Abstraction
 

@@ -1,7 +1,7 @@
 # Task Registry
 
 *Created: 2025-08-20 08:31:32 IST*
-*Last Updated: 2026-09-30 09:35:52 IST*
+*Last Updated: 2026-11-21 15:57:18 IST*
 
 ## Active Tasks
 
@@ -83,6 +83,7 @@
 | T40 | Kac–Goldstein and Masoliver–Lindenbergh Walks in the Existing Random Walk Page | 🔄 IN PROGRESS | HIGH | 2026-09-27 | T27 | [Details](tasks/T40.md) |
 | T41 | Random Walk Strategy Diagnostics and Plots | 🔄 IN PROGRESS | HIGH | 2026-09-27 | - | [Details](tasks/T41.md) |
 | T42 | Random Walk Panel Workspace and Viewport Controls | 🔄 IN PROGRESS | MEDIUM | 2026-09-30 | T27, T41 | [Details](tasks/T42.md) |
+| T43 | Isotropic LQC Geometric Walk | ✅ COMPLETED | HIGH | 2026-11-20 | - | [Details](tasks/T43.md) |
 
 ## Task Details
 
@@ -120,9 +121,9 @@
 
 ### T38: Headless Random Walk Statistics Runner
 **Description**: Add a seeded, direct-engine CLI for reproducible random-walk statistics without UI or browser automation.
-**Status**: 🔄 IN PROGRESS **Last**: 2026-09-30 07:59:00 IST
+**Status**: 🔄 IN PROGRESS **Last**: 2026-09-30 10:26:37 IST
 **Files**: `frontend/src/physics/RandomWalkSimulator.ts`, `frontend/src/physics/core/PhysicsEngine.ts`, `frontend/scripts/run-random-walk-headless.mjs`, `memory-bank/implementation-details/headless-random-walk-runner.md`
-**Notes**: Seed injection, JSON/CSV output, example configuration, and deterministic regression coverage are implemented. TypeScript and repeated-run CLI checks passed; the Vitest suite was not run.
+**Notes**: Seed injection, JSON/CSV output, example configuration, and deterministic regression coverage are implemented. TypeScript and repeated-run CLI checks passed. The seeded test cleanup callback was corrected to return void; the Vitest suite remains unrun.
 
 ### T27: Clean Rewrite — Pure WebGL + Original Physics Engine
 **Description**: Replace the random-walk tsParticles path with a pure WebGL renderer while preserving the original physics engine and restoring functional parity on the active V2 page.
@@ -190,9 +191,9 @@
 
 ### T2: PDE Simulation (Parent Task)
 **Description**: Complete WebGL GPU-based PDE simulation system with multiple solver methods and boundary conditions
-**Status**: 🔄 IN PROGRESS **Last**: 2025-08-25 13:03:55 IST
-**Files**: `frontend/src/webgl/webgl-solver.js`, `frontend/src/PdeParameterPanel.tsx`, `frontend/src/webgl/solvers/`
-**Notes**: Parent task encompassing all PDE simulation functionality - solver methods (T2a) and UI components (T2b)
+**Status**: 🔄 IN PROGRESS **Last**: 2026-09-30 18:23:53 IST
+**Files**: `frontend/src/webgl/webgl-solver.js`, `frontend/src/webgl/solvers/`, `frontend/src/webgl/GeneralPDE2DSolver.ts`, `frontend/src/components/GeneralPDE2D.tsx`, `frontend/src/PdeParameterPanel.tsx`
+**Notes**: The General 2D solver mode is implemented. Architecture and verification limits are documented in memory-bank/implementation-details/general-pde-2d-solver.md.
 
 ### T3: GPU AMR Integration for PDE Solver
 
@@ -276,9 +277,9 @@
 
 ### T2b: PDE UI Implementation
 **Description**: Enhance PDE parameter panel with advanced solver controls, boundary condition selection, and per-equation solver UI for comprehensive PDE simulation interface
-**Status**: 🔄 IN PROGRESS **Last**: 2025-08-27 11:53:16 IST
-**Files**: `frontend/src/PdeParameterPanel.tsx`, `frontend/src/PlotComponent.tsx`, `frontend/src/ConservationDisplay.tsx`
-**Notes**: Enhanced plot legend with solver and parameter information. Conservation panel improvements with dt diagnostics, parameters section, and standardized number formatting. Animation speed slider implementation completed.
+**Status**: 🔄 IN PROGRESS **Last**: 2026-09-30 18:23:53 IST
+**Files**: `frontend/src/App.tsx`, `frontend/src/PdeParameterPanel.tsx`, `frontend/src/PlotComponent.tsx`, `frontend/src/components/GeneralPDE2D.tsx`, `frontend/src/webgl/GeneralPDE2DSolver.ts`
+**Notes**: The General 2D mode and responsive PDE layout are complete; behavior and remaining browser checks are documented in memory-bank/implementation-details/general-pde-2d-solver.md.
 
 ### T12: Interparticle Collisions and Obstacles Implementation
 **Description**: Implement realistic particle-particle collisions and arbitrary obstacle geometries using Matter.js/Rapier.js physics engines to replace current background scatterer model with true many-body dynamics
@@ -407,10 +408,16 @@
 **Files**: `backend/api.py`, `frontend/src/App.tsx`, `frontend/src/PlotComponent.tsx`
 **Notes**: Fixed by Deepseek v3 + Claude 3.7 - backend state persistence and unified pause/resume logic
 
+### T43: Isotropic LQC Geometric Walk
+**Description**: Add a classical and quantum isotropic LQC experiment to the Geometric Walks page with flexible initial-state selection.
+**Status**: ✅ COMPLETED **Last**: 2026-11-21 15:57:18 IST
+**Files**: memory-bank/tasks/T43.md, memory-bank/implementation-details/isotropic-lqc-quantum-comparison.md
+**Notes**: Implementation details are in the linked implementation document; browser and numerical evidence are in the linked verification and research records.
 ## Completed Tasks
 
 | ID  | Title                                      | Completed               |
 | --- | ------------------------------------------ | ----------------------- |
+| T43 | Isotropic LQC Geometric Walk | 2026-11-21 15:57:18 IST | - |
 | T9  | Standalone Repository Setup and Vercel Deployment | 2025-08-23 18:49:57 IST |
 | T14 | Composite Strategy Framework Implementation | 2025-08-28 00:14:17 IST |
 | T13 | 1D Random Walk Implementation              | 2025-08-27 15:03:12 IST |

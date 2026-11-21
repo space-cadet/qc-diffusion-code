@@ -3,6 +3,11 @@ import { persist } from 'zustand/middleware'
 import type { SimulationParams } from '../types'
 import type { Layout } from 'react-grid-layout'
 import type { RandomWalkParams } from '../types/simulationTypes'
+import { DEFAULT_LQC_CONFIG, type LqcConfig } from '../geometricWalks/lqc-model.mjs'
+
+export type GeometricWalkSection = 'spheroid' | 'lqc'
+export interface LqcWalkUIState extends LqcConfig { volumeAxis: 'linear' | 'log'; mode: 'classical' | 'quantum' | 'compare'; phiDuration: number; phaseK: number; phaseMode: 'none' | 'log' | 'linear' | 'chirped'; phaseCurvature: number }
+export const DEFAULT_LQC_WALK_UI_STATE: LqcWalkUIState = { ...DEFAULT_LQC_CONFIG, volumeAxis: 'log', mode: 'classical', phiDuration: 1, phaseK: 4, phaseMode: 'log', phaseCurvature: 0 }
 
 export interface RandomWalkUIState {
   isStrategyOpen: boolean
@@ -121,6 +126,8 @@ interface AppState {
   randomWalkViewportZoom: number
   randomWalkUIState: RandomWalkUIState
   spheroidWalkUIState: SpheroidWalkUIState
+  geometricWalkSection: GeometricWalkSection
+  lqcWalkUIState: LqcWalkUIState
   randomWalkSimulationState: RandomWalkSimulationState
   // RND-based Observables floating window state
   observablesWindow: WindowRect
@@ -156,6 +163,8 @@ interface AppState {
   setRandomWalkViewportZoom: (zoom: number) => void
   setRandomWalkUIState: (state: Partial<RandomWalkUIState>) => void
   setSpheroidWalkUIState: (state: Partial<SpheroidWalkUIState>) => void
+  setGeometricWalkSection: (section: GeometricWalkSection) => void
+  setLqcWalkUIState: (state: Partial<LqcWalkUIState>) => void
   setRandomWalkSimulationState: (state: RandomWalkSimulationState) => void
   setSelectedHistoryIndex: (index: number) => void
   setObservablesWindow: (rect: WindowRect) => void
@@ -234,6 +243,8 @@ export const useAppStore = create<AppState>()(
         simulationSettingsOpen: true,
       },
       spheroidWalkUIState: { ...DEFAULT_SPHEROID_WALK_UI_STATE },
+      geometricWalkSection: 'spheroid',
+      lqcWalkUIState: { ...DEFAULT_LQC_WALK_UI_STATE },
       gridLayoutParams: {
         particles: 1000,
         minParticles: 0,
@@ -428,6 +439,9 @@ export const useAppStore = create<AppState>()(
         set((state) => ({ pdeState: { ...state.pdeState, ...partial } })),
       setPdeUIState: (partial) =>
         set((state) => ({ pdeUIState: { ...state.pdeUIState, ...partial } })),
+      setGeometricWalkSection: (geometricWalkSection) => set({ geometricWalkSection }),
+      setLqcWalkUIState: (partial) =>
+        set((state) => ({ lqcWalkUIState: { ...DEFAULT_LQC_WALK_UI_STATE, ...state.lqcWalkUIState, ...partial } })),
       setSpheroidWalkUIState: (partial) =>
         set((state) => ({ spheroidWalkUIState: { ...DEFAULT_SPHEROID_WALK_UI_STATE, ...state.spheroidWalkUIState, ...partial } })),
     }),
@@ -468,6 +482,8 @@ export const useAppStore = create<AppState>()(
             fractionalWaitingScale: savedGridParams?.fractionalWaitingScale ?? currentState.gridLayoutParams.fractionalWaitingScale,
             fractionalJumpLength: savedGridParams?.fractionalJumpLength ?? currentState.gridLayoutParams.fractionalJumpLength,
           },
+          geometricWalkSection: persisted.geometricWalkSection === 'lqc' ? 'lqc' : 'spheroid',
+          lqcWalkUIState: { ...DEFAULT_LQC_WALK_UI_STATE, ...persisted.lqcWalkUIState },
           spheroidWalkUIState: {
             ...DEFAULT_SPHEROID_WALK_UI_STATE,
             ...persisted.spheroidWalkUIState,
@@ -514,6 +530,8 @@ export const useAppStore = create<AppState>()(
         randomWalkViewportZoom: state.randomWalkViewportZoom,
         randomWalkUIState: state.randomWalkUIState,
         spheroidWalkUIState: state.spheroidWalkUIState,
+        geometricWalkSection: state.geometricWalkSection,
+        lqcWalkUIState: state.lqcWalkUIState,
         randomWalkSimulationState: state.randomWalkSimulationState,
         observablesWindow: state.observablesWindow,
         customObservablesWindow: state.customObservablesWindow,

@@ -1,7 +1,7 @@
 # Active Context
 
 *Created: 2025-08-20 08:31:32 IST*
-*Last Updated: 2026-09-30 12:11:00 IST*
+*Last Updated: 2026-11-21 15:57:18 IST*
 
 ## Current Focus
 **Task**: T41 — Random Walk strategy diagnostics readability and plot selection
@@ -11,6 +11,8 @@
 **Context**: T41 extends the existing Strategy Diagnostics panel and recorder. The plot checklist controls visibility only; the enclosing panel's Auto state owns refresh behavior. T42 still owns panel collapse and display gating. See `memory-bank/implementation-details/random-walk-strategy-diagnostics.md`.
 
 **Other open work**: Browser-review T41 plot selection and 1D views, plus T42 panel behavior. T38 headless-runner Vitest verification remains. T35a deployed nested-path/legacy `?data=` checks, T40 JSON delivery, and T39c browser QA remain tracked separately.
+
+**PDE update**: T2/T2b General 2D solver implementation and verification limits are recorded in memory-bank/implementation-details/general-pde-2d-solver.md.
 
 1. **Frozen particles** ✅ — `nextCollisionTime` no longer starts at `Infinity`
 2. **Missing walk strategies** ✅ — strategy selector restored to the V2 panel
@@ -59,7 +61,7 @@
 - Distributions: ✅ `uniform`, `gaussian`, `ring`, `stripe`, and `grid` now reinitialize correctly
 - Strategies: ✅ `simple`, `ctrw`, `collisions`, `levy`, and `fractional` use the existing engine path
 
-**Branch**: `main` at `d4ddd90` (diagnostic selection changes in progress)
+**Branch**: `main` at `ef8cae7` (Random Walk diagnostic changes committed; synchronized with `origin/main`)
 
 **Immediate Next Steps**: Browser-review T41 selection, 1D trajectories, heatmap, and the shared Auto behavior. Continue T42 layout and viewport review separately. T35a deployed URLs, T40 JSON delivery, and T39c browser QA remain separate open work.
 

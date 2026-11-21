@@ -8,7 +8,7 @@ export const APP_TAB_PATHS = {
   analysis: "/analysis",
   labdemo: "/lab-demo",
   simplicialgrowth: "/simplicial-growth",
-  spheroidwalk: "/spheroid-walk",
+  spheroidwalk: "/geometric-walks",
   memorybank: "/memory-bank",
 } as const;
 
@@ -55,6 +55,8 @@ export function getAppTabForLocation(location: string | URL): AppTab | null {
   }
 
   const normalizedPath = url.pathname.replace(/\/$/, "");
+  // Keep published spheroid links working after grouping the experiments.
+  if (normalizedPath === "/spheroid-walk") return "spheroidwalk";
   const exactTab = PATH_TABS[normalizedPath];
   if (exactTab) return exactTab;
   if (normalizedPath.startsWith(`${APP_TAB_PATHS.simplicialgrowth}/`)) return "simplicialgrowth";

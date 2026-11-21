@@ -8,7 +8,7 @@ const QuantumWalkPageRefactored = lazy(() => import("./QuantumWalkPageRefactored
 const AnalysisPage = lazy(() => import("./components/AnalysisPage"));
 const LabDemoPage = lazy(() => import("./lab/LabDemoPage"));
 const SimplicialGrowthPage = lazy(() => import("./SimplicialGrowthPage"));
-const SpheroidWalkPage = lazy(() => import("./spheroid/SpheroidWalkPage"));
+const GeometricWalksPage = lazy(() => import("./geometricWalks/GeometricWalksPage"));
 const MemoryBankPage = lazy(() => import("./memoryBank").then(module => ({ default: module.MemoryBankPage })));
 import { useWebGLSolver } from "./hooks/useWebGLSolver";
 import { generateInitialConditions } from "./utils/initialConditions";
@@ -26,7 +26,7 @@ const ALL_TABS = [
   { id: 'analysis', label: 'Analysis', shortLabel: 'Anal', icon: '📈' },
   { id: 'labdemo', label: 'Lab Demo', shortLabel: 'Lab', icon: '🧪' },
   { id: 'simplicialgrowth', label: 'Simplicial Growth', shortLabel: 'Simp', icon: '🔺' },
-  { id: 'spheroidwalk', label: 'Spheroid Walk', shortLabel: 'Sph', icon: '🌐' },
+  { id: 'spheroidwalk', label: 'Geometric Walks', shortLabel: 'Geom', icon: '🌐' },
   { id: 'memorybank', label: 'Memory Bank', shortLabel: 'Mem', icon: '📚' },
 ] as const;
 
@@ -285,11 +285,11 @@ export default function App() {
         return null;
     }, [isWebGL]);
     useEffect(() => {
-        if (!isWebGL) {
+        if (activeTab === 'simulation' && pdeMode === 'built-in' && !isWebGL) {
             const websocket = connectWebSocket();
             return () => websocket?.close();
         }
-    }, [connectWebSocket, isWebGL]);
+    }, [activeTab, pdeMode, connectWebSocket, isWebGL]);
     const handleStart = () => {
         console.log("Starting simulation with params:", simulationParams);
         setPdeState({ isRunning: true });
@@ -354,7 +354,7 @@ export default function App() {
 
       {/* Content - add bottom padding on mobile for the bottom nav */}
       <div className={`flex-1 pb-14 md:pb-0 ${activeTab === 'randomwalksim' || activeTab === 'spheroidwalk' ? 'overflow-auto' : 'overflow-hidden'}`}>
-        {activeTab === 'spheroidwalk' ? (<Suspense fallback={<div className="flex items-center justify-center h-full">Loading...</div>}><SpheroidWalkPage /></Suspense>) : activeTab === 'simulation' ? (<div className="h-full min-h-0 flex flex-col relative">
+        {activeTab === 'spheroidwalk' ? (<Suspense fallback={<div className="flex items-center justify-center h-full">Loading...</div>}><GeometricWalksPage /></Suspense>) : activeTab === 'simulation' ? (<div className="h-full min-h-0 flex flex-col relative">
             <div className="flex min-h-14 items-center gap-2 border-b border-gray-200 bg-white px-3 sm:px-4">
               <button type="button" onClick={() => { setPdeMode('built-in'); setMobilePdeControlsOpen(false); }} aria-pressed={pdeMode === 'built-in'} className={`min-h-11 rounded-lg px-3 text-sm font-medium ${pdeMode === 'built-in' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50'}`}>Built-in equations</button>
               <button type="button" onClick={() => { handleStop(); setPdeMode('general-2d'); setMobilePdeControlsOpen(false); }} aria-pressed={pdeMode === 'general-2d'} className={`min-h-11 rounded-lg px-3 text-sm font-medium ${pdeMode === 'general-2d' ? 'bg-blue-50 text-blue-700' : 'text-gray-600 hover:bg-gray-50'}`}>General 2D solver</button>

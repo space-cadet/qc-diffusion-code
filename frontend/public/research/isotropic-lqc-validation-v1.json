@@ -1,0 +1,358 @@
+{
+  "schema": "qc-diffusion-code/isotropic-lqc-validation-v1",
+  "protocol": {
+    "version": 1,
+    "source": "https://arxiv.org/abs/gr-qc/0607039",
+    "equations": "32–35",
+    "config": {
+      "seed": 20261120,
+      "population": 4000,
+      "sites": 96,
+      "initialIndex": 4,
+      "profile": "point",
+      "width": 2,
+      "finalTime": 0.5,
+      "intervals": 60
+    },
+    "populations": [
+      1000,
+      4000,
+      16000
+    ],
+    "seeds": [
+      20261120,
+      20261121,
+      20261122,
+      20261123,
+      20261124,
+      20261125,
+      20261126,
+      20261127
+    ],
+    "interpretation": "Finite-state Markov process derived from -Theta; auxiliary stochastic time; no identification with scalar-clock quantum evolution.",
+    "uncertainty": "Eight independent seed-level runs per population; mean and Student-t 95% CI half-width (df=7). No acceptance threshold on the Monte Carlo error."
+  },
+  "refinement": [
+    {
+      "population": 1000,
+      "l1": {
+        "mean": 0.14401706538351572,
+        "ci95": 0.01703650572042297
+      },
+      "l2": {
+        "mean": 0.031383362194521335,
+        "ci95": 0.005738765557357002
+      },
+      "meanVolume": {
+        "mean": 29.425000000000004,
+        "ci95": 0.9691873391657411
+      },
+      "seeds": [
+        {
+          "seed": 20261120,
+          "l1": 0.16101354587420041,
+          "l2": 0.040973023662951955,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 28.88800000000001,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.004,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 60068
+        },
+        {
+          "seed": 20261121,
+          "l1": 0.12990116984307515,
+          "l2": 0.028003897947075907,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 28.667999999999996,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 64101
+        },
+        {
+          "seed": 20261122,
+          "l1": 0.10721767315965412,
+          "l2": 0.019492178464225855,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 28.880000000000003,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 60968
+        },
+        {
+          "seed": 20261123,
+          "l1": 0.15439748407953263,
+          "l2": 0.03312013194705635,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 31.888000000000005,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 65758
+        },
+        {
+          "seed": 20261124,
+          "l1": 0.1523158347957987,
+          "l2": 0.029501335642926767,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 28.24000000000001,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.005,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 63566
+        },
+        {
+          "seed": 20261125,
+          "l1": 0.1330911397399704,
+          "l2": 0.030354229144998805,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 29.043999999999997,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 60045
+        },
+        {
+          "seed": 20261126,
+          "l1": 0.17169802327291211,
+          "l2": 0.04000430481017928,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 30.203999999999997,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.001,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 65257
+        },
+        {
+          "seed": 20261127,
+          "l1": 0.1425016523029823,
+          "l2": 0.02961779593675577,
+          "expectedL2": 0.030341324934751026,
+          "meanVolume": 29.588000000000008,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 62713
+        }
+      ]
+    },
+    {
+      "population": 4000,
+      "l1": {
+        "mean": 0.06726337872688125,
+        "ci95": 0.00617847662924533
+      },
+      "l2": {
+        "mean": 0.013740390221009006,
+        "ci95": 0.00217862799373417
+      },
+      "meanVolume": {
+        "mean": 29.32712500000001,
+        "ci95": 0.5047694338961934
+      },
+      "seeds": [
+        {
+          "seed": 20261120,
+          "l1": 0.07302260087313034,
+          "l2": 0.015389009329640218,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 28.763000000000005,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 239119
+        },
+        {
+          "seed": 20261121,
+          "l1": 0.062064417147697545,
+          "l2": 0.011438597766749837,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 28.668000000000003,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.00225,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 241078
+        },
+        {
+          "seed": 20261122,
+          "l1": 0.0546381142858854,
+          "l2": 0.010163614311835033,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 29.24500000000001,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.00225,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 246607
+        },
+        {
+          "seed": 20261123,
+          "l1": 0.07455120417972834,
+          "l2": 0.017132776026807333,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 30.289000000000016,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.00325,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 269031
+        },
+        {
+          "seed": 20261124,
+          "l1": 0.07686819676244729,
+          "l2": 0.01708994605373275,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 29.04000000000001,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.003,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 255320
+        },
+        {
+          "seed": 20261125,
+          "l1": 0.0632065374626583,
+          "l2": 0.012304441218738417,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 28.926000000000005,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.00125,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 244080
+        },
+        {
+          "seed": 20261126,
+          "l1": 0.06742775347029759,
+          "l2": 0.012378175957061753,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 30.057,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 254205
+        },
+        {
+          "seed": 20261127,
+          "l1": 0.06632820563320521,
+          "l2": 0.014026561103506705,
+          "expectedL2": 0.015170662467375513,
+          "meanVolume": 29.629000000000005,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.00225,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 254927
+        }
+      ]
+    },
+    {
+      "population": 16000,
+      "l1": {
+        "mean": 0.033461732123545807,
+        "ci95": 0.006130122061865893
+      },
+      "l2": {
+        "mean": 0.006833010166737392,
+        "ci95": 0.0016683228871802536
+      },
+      "meanVolume": {
+        "mean": 29.49940625,
+        "ci95": 0.19576776645587243
+      },
+      "seeds": [
+        {
+          "seed": 20261120,
+          "l1": 0.0465775109289716,
+          "l2": 0.010472031148570753,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.2005,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002375,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 969926
+        },
+        {
+          "seed": 20261121,
+          "l1": 0.03293981079199378,
+          "l2": 0.00718282098944151,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.4615,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002875,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 1030450
+        },
+        {
+          "seed": 20261122,
+          "l1": 0.024503657818654996,
+          "l2": 0.004736836718319668,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.635999999999996,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.0024375,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 1015540
+        },
+        {
+          "seed": 20261123,
+          "l1": 0.037068668376704215,
+          "l2": 0.00774659170185237,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.846499999999992,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.002375,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 1012386
+        },
+        {
+          "seed": 20261124,
+          "l1": 0.03578382568494479,
+          "l2": 0.007258586627803483,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.514749999999996,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.0028125,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 1022533
+        },
+        {
+          "seed": 20261125,
+          "l1": 0.023611920329100162,
+          "l2": 0.004171229464748265,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.557250000000007,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.001875,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 1017493
+        },
+        {
+          "seed": 20261126,
+          "l1": 0.03156045247111568,
+          "l2": 0.00558531235962605,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.640499999999996,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.0016875,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 988440
+        },
+        {
+          "seed": 20261127,
+          "l1": 0.03564801058688123,
+          "l2": 0.007510672323537044,
+          "expectedL2": 0.0075853312336877565,
+          "meanVolume": 29.13825000000001,
+          "referenceMeanVolume": 29.395951472062638,
+          "upperHitFraction": 0.001875,
+          "referenceMassError": 5.719869022868806e-13,
+          "totalJumps": 997873
+        }
+      ]
+    }
+  ],
+  "sourceRecord": {
+    "generatedAt": "2026-11-20T20:44:18.285Z",
+    "repositoryRevision": "ef8cae7609b8b948626904fb9e1344ac80b1d9de",
+    "workingTreeDirty": true,
+    "modelSha256": "e0be5b639a98fabb6c80bb9b13a7dae09ecdf56e3a8139558e8b7141a98766c3"
+  }
+}
