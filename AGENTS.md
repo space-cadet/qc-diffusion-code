@@ -1,5 +1,7 @@
 # QC-Diffusion Code — Agent Guide
 
+Compare random walks and PDE solutions at matched parameters and boundary conditions. Report sampling uncertainty separately from discretization error.
+
 > This file is for AI coding agents. Human contributors should start with `README.md`.
 
 ## Project Overview
@@ -261,7 +263,8 @@ The project has two test runners:
 
 ## Documentation
 
-Complementary documentation lives in `memory-bank/`:
+Complementary documentation and Memory Bank rules live in `memory-bank/`:
+- `integrated-rules-v6.12.md` — Canonical Memory Bank rules and update protocol
 - `activeContext.md` — Current development context
 - `progress.md` — Progress tracking
 - `tasks.md` — Task lists
